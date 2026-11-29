@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Jost:wght@400..500&display=swap');
 
 :root {
   --overview-paper: #eeeae2;
   --nav-height: 76px;
-  --display-type: "Bodoni Moda", Georgia, serif;
-  --landing-type: "Jost", system-ui, sans-serif;
+  --display-type: "TT Hoves Pro", Arial, sans-serif;
+  --landing-type: "TT Hoves Pro", Arial, sans-serif;
 }
 
 html { scroll-padding-top: var(--nav-height); }
@@ -821,3 +820,43 @@ body, .chapter, #bio-habere, #site-species, #design-process, #outcome, #guide { 
 }
 .hero-stage .button { border-bottom-color: #faf3d3ad; }
 .hero-stage .button:hover { border-bottom-color: var(--chapter-light); }
+
+/* Courtyard portrait balances the overview copy without touching the section edges. */
+#overview-story .overview-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+#overview-story .overview-photo { width: 100%; max-width: 420px; justify-self: center; }
+#overview-story .overview-photo img { height: auto; aspect-ratio: 667 / 1000; object-fit: contain; object-position: center; }
+.botanical-planting .ecology-card .image-credit {
+  margin: 6px 0 12px; font: 400 .78rem/1.45 var(--landing-type);
+  text-wrap: balance; color: var(--ink);
+}
+.image-credit a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.image-credit a:hover { text-decoration-thickness: 2px; }
+.outcome-gallery figure { min-width: 0; margin: 0; }
+.outcome-gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.outcome-gallery .image-trigger { aspect-ratio: 1; background: transparent; }
+@media (max-width: 760px) {
+  #overview-story .overview-grid { grid-template-columns: 1fr; }
+  #overview-story .overview-photo { max-width: 380px; }
+}
+
+@font-face { font-family: "TT Hoves Pro"; src: url("assets/tt-hoves-pro-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "TT Hoves Pro"; src: url("assets/tt-hoves-pro-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: "TT Hoves Pro"; src: url("assets/tt-hoves-pro-bold.ttf") format("truetype"); font-style: normal; font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "TT Hoves Pro"; src: url("assets/tt-hoves-pro-italic.ttf") format("truetype"); font-style: italic; font-weight: 400 900; font-display: swap; }
+body, body * { font-family: var(--landing-type) !important; }
+body { font-weight: 400; }
+:is(h1,h2,h3,h4,.subhead,.question,.process-number) { font-weight: 700; font-style: normal; letter-spacing: -.035em; }
+:is(p,dd,.image-credit) { font-weight: 400; }
+:is(nav,.label,.mono,figcaption,button) { font-weight: 500; }
+.hero h1 { font-size: clamp(3.7rem, min(8.5vw, 14vh), 8.25rem); line-height: .98; }
+.overview-intro h2 { font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: 1.05; }
+.section-heading h2 { font-size: clamp(2.6rem, 5.2vw, 5.4rem); line-height: 1.05; }
+#overview-story .overview-photo .image-trigger { aspect-ratio: 667 / 1000; }
+#overview-story .overview-photo .image-trigger img { height: 100%; object-fit: contain; }
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(3rem, 12vw, 5rem); }
+  .section-heading h2 { font-size: clamp(2.2rem, 9vw, 3.8rem); }
+}
+@media (min-width: 761px) {
+  #overview-story .overview-photo { max-width: 360px; }
+}
